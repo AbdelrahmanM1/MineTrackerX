@@ -1,0 +1,48 @@
+name: MineTrackerX
+version: 1.0.0
+main: dev.abdelrahman.mineTrackerX.MineTrackerX
+api-version: 1.19
+author: 3bdoabk
+description: Track player mining statistics with detailed analytics
+
+commands:
+  minetracker:
+    description: Main command for MineTrackerX
+    usage: /<command> [stats|view|reset|save|help]
+    aliases: [mt, tracker]
+
+permissions:
+  minetracker.*:
+    description: Gives access to all MineTrackerX commands
+    default: op
+    children:
+      minetracker.stats: true
+      minetracker.view: true
+      minetracker.reset: true
+      minetracker.reset.others: true
+      minetracker.reset.all: true
+      minetracker.save: true
+
+  minetracker.stats:
+    description: View your own mining statistics
+    default: true
+
+  minetracker.view:
+    description: View other players' statistics
+    default: op
+
+  minetracker.reset:
+    description: Reset your own statistics
+    default: true
+
+  minetracker.reset.others:
+    description: Reset another player's statistics
+    default: op
+
+  minetracker.reset.all:
+    description: Reset all players' statistics
+    default: op
+
+  minetracker.save:
+    description: Manually save plugin data
+    default: op
