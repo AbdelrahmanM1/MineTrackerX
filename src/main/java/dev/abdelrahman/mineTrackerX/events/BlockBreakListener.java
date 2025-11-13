@@ -1,7 +1,5 @@
 package dev.abdelrahman.mineTrackerX.events;
 
-import dev.abdelrahman.mineTrackerX.MineTrackerX;
-import dev.abdelrahman.mineTrackerX.data.PlayerStats;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -9,6 +7,9 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+
+import dev.abdelrahman.mineTrackerX.MineTrackerX;
+import dev.abdelrahman.mineTrackerX.data.PlayerStats;
 
 public class BlockBreakListener implements Listener {
 
@@ -23,10 +24,16 @@ public class BlockBreakListener implements Listener {
         Player player = event.getPlayer();
         Material blockType = event.getBlock().getType();
 
-        // Only track in survival mode
+        // track in survival mode
         if (player.getGameMode() != GameMode.SURVIVAL) {
             return;
         }
+
+        // Track in Creative mode (for fun)
+        if (player.getGameMode() != GameMode.CREATIVE){
+            return;
+        }
+
 
         // Get or create player stats
         PlayerStats stats = plugin.getStorageManager().getPlayerStats(
